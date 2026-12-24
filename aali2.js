@@ -25,6 +25,12 @@ aali_style.setAttribute("type", "text/css");
 aali_style.innerHTML = `
 /* Aali theme fixes - styles */
 
+/* Fix splash screen blocking clicks globally */
+#splash-screen,
+#splash-screen-2 {
+    pointer-events: none !important;
+}
+
 /* Start: Remove this code in next publish theme */
 #app .mobile-menu .close-mobile-menu {
 	display: none !important;
