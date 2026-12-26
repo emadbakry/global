@@ -25,6 +25,11 @@ aali_style.setAttribute("type", "text/css");
 aali_style.innerHTML = `
 /* Aali theme fixes - styles */
 
+.rating-header.gradient-bg h2,
+.rating-header.gradient-bg p {
+    color: var(--color-primary-reverse, #fff) !important;
+}
+
 /* Fix splash screen blocking clicks globally */
 #splash-screen,
 #splash-screen-2 {
