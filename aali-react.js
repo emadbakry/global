@@ -28,6 +28,64 @@ aali_style.innerHTML = `
     color: var(--color-primary-reverse, #fff) !important;
 }
 
+/* Dark mode: testimonials and review text */
+.dark body.testimonials main .bg-white:has(.s-comments-testimonials) {
+    background: var(--dm-bg-sec) !important;
+    color: var(--dm-text-main) !important;
+}
+
+.dark body.testimonials main h1,
+.dark body.testimonials main label,
+.dark .s-comments .s-comments-item-user-info-name,
+.dark .s-comments .s-comments-item-user-info-name-with-margin,
+.dark .s-comments .s-comments-item-content,
+.dark .s-comments .s-comments-count-label {
+    color: var(--dm-text-main) !important;
+}
+
+.dark .s-comments .s-comments-item-timestamp,
+.dark .s-comments .s-comments-item-has-order-check-text {
+    color: var(--dm-text-sec) !important;
+}
+
+.dark body.testimonials main select,
+.dark body.testimonials main select option {
+    background-color: var(--dm-bg-main) !important;
+    color: var(--dm-text-main) !important;
+    border-color: var(--dm-text-sec) !important;
+}
+
+/* AI review summary */
+.dark .s-reviews-summary-ai-summary,
+.dark .s-reviews-summary-ai-summary-body,
+.dark .s-reviews-summary-ai-summary-badge {
+    background: var(--dm-bg-main) !important;
+    color: var(--dm-text-main) !important;
+}
+
+.dark .s-reviews-summary-ai-summary-title,
+.dark .s-reviews-summary-ai-summary-text {
+    color: var(--dm-text-main) !important;
+}
+
+.dark .s-reviews-summary-ai-summary-note {
+    color: var(--dm-text-sec) !important;
+}
+
+/* Login modal */
+.dark salla-login-modal .s-modal-body,
+.dark salla-login-modal .s-modal-wrapper {
+    background: var(--dm-bg-sec) !important;
+    color: var(--dm-text-main) !important;
+}
+
+.dark salla-login-modal h2,
+.dark salla-login-modal h3,
+.dark salla-login-modal label,
+.dark salla-login-modal p {
+    color: var(--dm-text-main) !important;
+}
+
 /* hi */
 
 .s-search-modal .s-modal-body {
@@ -395,9 +453,11 @@ body.modal-is-closed salla-button#cart-submit button .s-button-loader {
 .dark .s-comments-item-user-info-name {
 	color: var(--dm-text-main) !important;
 }
-.dark .s-reviews-summary-header .s-rating-stars-selected {
-	fill: #fbbf24;
-	color: #fbbf24;
+.s-reviews-summary-header .s-rating-stars-selected,
+.s-reviews-summary-header .s-rating-stars-selected svg,
+.s-reviews-summary-header .s-rating-stars-selected svg path {
+	fill: #fbbf24 !important;
+	color: #fbbf24 !important;
 }
 .dark button.s-comments-item-like-btn {
 	background-color: transparent !important;
