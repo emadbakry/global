@@ -28,6 +28,148 @@ aali_style.innerHTML = `
     color: var(--color-primary-reverse, #fff) !important;
 }
 
+/* Dark mode: loyalty, rewards and points history */
+.dark :is(
+    .s-loyalty-program-container,
+    .s-loyalty-program-points-section,
+    .s-loyalty-program-rewards-container,
+    .s-loyalty-points-history-table-head
+) {
+    background-color: var(--dm-bg-main) !important;
+}
+
+.dark :is(
+    .s-loyalty-program-profile-container,
+    .s-loyalty-program-point-wrapper,
+    .s-loyalty-program-reward-container,
+    .s-modal-body:has(.s-loyalty-program-reward-modal),
+    .s-loyalty-points-history-table-tbody-tr
+) {
+    background-color: var(--dm-bg-sec) !important;
+    color: var(--dm-text-main) !important;
+}
+
+.dark :is(
+    .s-loyalty-program-profile-container,
+    .s-loyalty-program-section,
+    .s-loyalty-program-points-section,
+    .s-loyalty-program-rewards-container,
+    .s-loyalty-program-reward-modal,
+    salla-loyalty-points-history
+) :is(
+    h1, h2, h3, h4, p, th, td,
+    .s-loyalty-program-profile-points-value,
+    .s-loyalty-program-title,
+    .s-loyalty-program-rewards-name,
+    .s-loyalty-program-points-more-button,
+    .s-loyalty-program-points-modal-info,
+    .s-loyalty-points-history-balance-value
+) {
+    color: var(--dm-text-main) !important;
+}
+
+.dark :is(
+    .s-loyalty-program-description,
+    .s-loyalty-program-terms-and-conditions-content,
+    .s-loyalty-program-reward-info-message-content,
+    .s-loyalty-program-reward-details-categories-item-content,
+    .s-loyalty-points-history-balance-label
+) {
+    color: var(--dm-text-sec) !important;
+}
+
+.dark :is(
+    .s-loyalty-program-points-action-incomplete,
+    .s-loyalty-program-rewards-action-on,
+    .s-loyalty-program-profile-container button,
+    .s-loyalty-points-history-load-more button
+) {
+    background: var(--dm-text-main) !important;
+    color: var(--dm-bg-main) !important;
+    border-color: var(--dm-text-main) !important;
+}
+
+.dark .s-loyalty-program-profile-container button .s-button-text {
+    color: inherit !important;
+}
+
+/* Dark mode: thank you page */
+.dark .s-thank-you-page-wrapper {
+    color: var(--dm-text-main) !important;
+}
+
+.dark .s-thank-you-header-title,
+.dark .s-thank-you-header-reference,
+.dark .s-thank-you-header-reference span,
+.dark .thank-you-content .article p {
+    color: var(--dm-text-main) !important;
+}
+
+.dark .s-thank-you-header-subtitle,
+.dark .s-thank-you-header-date,
+.dark .s-thank-you-header-date time {
+    color: var(--dm-text-sec) !important;
+}
+
+.dark .s-order-items-card,
+.dark .s-order-payment-wrapper {
+    background: var(--dm-bg-sec) !important;
+    color: var(--dm-text-main) !important;
+    border-color: #ffffff20 !important;
+}
+
+.dark .s-order-items-header,
+.dark .s-order-items-title,
+.dark .s-order-items-name,
+.dark .s-order-items-price,
+.dark .s-order-items-toggle,
+.dark .s-order-shipments-name {
+    color: var(--dm-text-main) !important;
+}
+
+.dark .s-order-items-qty {
+    background: var(--dm-bg-main) !important;
+    color: var(--dm-text-main) !important;
+    border-color: #ffffff20 !important;
+}
+
+.dark .s-order-items-footer,
+.dark .s-order-items-item,
+.dark .s-order-items-list,
+.dark .s-order-payment-row,
+.dark .s-order-payment-total,
+.dark .s-thank-you-header-divider {
+    border-color: #ffffff20 !important;
+}
+
+.dark .s-order-payment-row dt,
+.dark .s-order-payment-row dd,
+.dark .s-contacts-introduction {
+    color: var(--dm-text-sec) !important;
+}
+
+.dark .s-order-payment-total dt,
+.dark .s-order-payment-total dd {
+    color: var(--dm-text-main) !important;
+}
+
+.dark .s-order-payment-invoice,
+.dark .s-order-shipments-track-primary {
+    background: var(--dm-text-main) !important;
+    color: var(--dm-bg-main) !important;
+    border-color: var(--dm-text-main) !important;
+}
+
+.dark .s-order-shipments-track-primary span {
+    color: inherit !important;
+}
+
+.dark .thank-you-content .s-contacts-icon {
+    background: var(--dm-bg-sec) !important;
+    color: var(--dm-text-main) !important;
+    border-color: #ffffff20 !important;
+}
+
 /* Dark mode: testimonials and review text */
 .dark body.testimonials main .bg-white:has(.s-comments-testimonials) {
     background: var(--dm-bg-sec) !important;
