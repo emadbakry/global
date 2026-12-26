@@ -453,9 +453,11 @@ body.modal-is-closed salla-button#cart-submit button .s-button-loader {
 .dark .s-comments-item-user-info-name {
 	color: var(--dm-text-main) !important;
 }
-.dark .s-reviews-summary-header .s-rating-stars-selected {
-	fill: #fbbf24;
-	color: #fbbf24;
+.s-reviews-summary-header .s-rating-stars-selected,
+.s-reviews-summary-header .s-rating-stars-selected svg,
+.s-reviews-summary-header .s-rating-stars-selected svg path {
+	fill: #fbbf24 !important;
+	color: #fbbf24 !important;
 }
 .dark button.s-comments-item-like-btn {
 	background-color: transparent !important;
