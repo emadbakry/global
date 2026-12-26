@@ -23,6 +23,11 @@ aali_style.setAttribute("type", "text/css");
 
 // add css content
 aali_style.innerHTML = `
+.rating-header.gradient-bg h2,
+.rating-header.gradient-bg p {
+    color: var(--color-primary-reverse, #fff) !important;
+}
+
 /* hi */
 
 .s-search-modal .s-modal-body {
