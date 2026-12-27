@@ -1,3 +1,24 @@
+/* Additional dark storefront fixes */
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
+/* Brand index and product recommendation */
+.dark #app main:has(.brands-nav__item) h1,
+.dark #app .aali-product-page .s-reviews-summary-recommendation-percentage {
+    color: var(--dm-text-main, #fff) !important;
+}
+
+/* GML's two red link colors, lightened in dark product descriptions */
+.dark #app .aali-product-page .product__description a:is([style*="color: rgb(255, 36, 36)"], [style*="color: rgb(255, 0, 0)"], [style*="color: #ff0000" i], [style*="color: #ff2424" i]),
+.dark #app .aali-product-page .product__description a:is([style*="color: rgb(255, 36, 36)"], [style*="color: rgb(255, 0, 0)"], [style*="color: #ff0000" i], [style*="color: #ff2424" i]) strong {
+    color: #ff8585 !important;
+    text-decoration: underline;
+}
+
+`;
+  document.head.appendChild(style);
+})();
+
 // Aali: dark installment widgets rendered in open shadow roots.
 (() => {
   const key = Symbol.for('aali.installment.theme');
