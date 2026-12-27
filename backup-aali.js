@@ -1,3 +1,24 @@
+/* Fixed shipment tracking on dark receipts */
+.dark body.thank-you .s-order-shipments-cta {
+    background: var(--dm-bg-sec, #222) !important;
+    border-top-color: #ffffff30 !important;
+}
+.dark body.thank-you .s-order-shipments-cta .s-order-shipments-track-primary {
+    background: var(--dm-bg-main, #111) !important;
+    color: var(--dm-text-main, #fff) !important;
+    border-color: currentColor !important;
+}
+.dark body.thank-you .s-order-shipments-cta .s-order-shipments-track-primary[aria-disabled="true"] {
+    color: var(--dm-text-sec, #ededed) !important;
+    border-color: #ffffff40 !important;
+}
+.dark body.thank-you .s-order-shipments-cta .s-order-shipments-track-primary :is(span, svg) {
+    color: inherit !important;
+}
+.dark body.thank-you .s-order-shipments-cta .s-order-shipments-track-primary svg {
+    fill: currentColor !important;
+}
+
 /* Additional dark storefront fixes */
 (() => {
   const style = document.createElement("style");
