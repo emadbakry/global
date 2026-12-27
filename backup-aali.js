@@ -2,6 +2,10 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+.dark .s-cashback-banner-value {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+
 /* Tile light-mode store backgrounds on the full-height Aali wrapper. */
 html.light body.app-body[style*="background-image: url("] > #app.app-inner {
     background-color: inherit !important;
