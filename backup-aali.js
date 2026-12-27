@@ -1,3 +1,58 @@
+// Aali: dark installment widgets rendered in open shadow roots.
+(() => {
+  const key = Symbol.for('aali.installment.theme');
+  if (window[key] || !window.CSSStyleSheet || !CSSStyleSheet.prototype.replaceSync || !('adoptedStyleSheets' in ShadowRoot.prototype)) return;
+  const selector = 'salla-installment tamara-widget, salla-installment #tabbyPromo span[class*="containerPortal"], tamara-widget-popup, [class*="dialogContent"] > span[class*="containerPortal"]';
+  const rules = [
+    '.tamara-summary-widget__container, [class*="SnippetWrapper__SnippetWrapper__Content"], .tamara-popup__inner, .tamara-popup__inner__header, .tamara-popup__inner__body, .tamara-popup__inner__footer, [class*="LearnMoreContainer__LearnMoreContainer--"] {background:var(--dm-bg-sec,#222)!important;border-color:#ffffff30!important;color:var(--dm-text-main,#fff)!important}',
+    '.popup-content-installment-plan__body, [class*="InstallmentItem__InstallmentItem--"] {background:var(--dm-bg-main,#111)!important;border-color:#ffffff30!important}',
+    '.tamara-summary-widget__container :is(.content-wrapper,span), .tamara-popup__inner :is(h1,h2,h3,p,li,label), [class*="SnippetContent__SnippetContent__Text"], [class*="SnippetContent__SnippetContent__Text"] :is(span,strong), [class*="LearnMoreContainer__"] [class*="Text__Text--"]:not(button *,a *) {color:var(--dm-text-main,#fff)!important}',
+    '.tamara-inline-learn-more-link, [class*="SnippetContent__SnippetContent__Text"] span[class*="SnippetContent"][class*="Bold"] {text-decoration:underline!important}',
+    '.tamara-inline-badge {background:#fff;border-radius:5px}'
+  ].join('\n');
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(rules);
+  const installed = new WeakSet();
+  let frame = 0;
+  function refresh() {
+    frame = 0;
+    const active = !!document.querySelector('.dark #app .aali-product-page salla-installment');
+    sheet.disabled = !active;
+    if (!active) return;
+    document.querySelectorAll(selector).forEach(host => {
+      const root = host.shadowRoot;
+      if (!root || installed.has(root)) return;
+      if (host.closest('[class*="dialogContent"]') && !root.querySelector('[class*="LearnMoreContainer__"]')) return;
+      root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+      installed.add(root);
+    });
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(refresh);
+  }
+  const observer = new MutationObserver(records => {
+    if (records.some(r => Array.from(r.addedNodes).some(n =>
+      n.nodeType === 1 && (n.matches(selector + ', salla-installment') || n.querySelector(selector + ', salla-installment'))
+    ))) schedule();
+  });
+  observer.observe(document.documentElement, {childList:true, subtree:true});
+  for (const el of [document.documentElement, document.body].filter(Boolean)) {
+    new MutationObserver(schedule).observe(el, {attributes:true, attributeFilter:['class']});
+  }
+  // Providers can attach their shadow root after the host has been inserted.
+  document.addEventListener('load', e => {
+    if (e.target.localName === 'script') schedule();
+  }, true);
+  document.addEventListener('click', e => {
+    if (e.target.closest?.('salla-installment')) {
+      schedule();
+      setTimeout(schedule, 450);
+    }
+  }, true);
+  window[key] = observer;
+  schedule();
+})();
+
 console.log("aali react backup");
 
 (() => {
@@ -5,6 +60,61 @@ console.log("aali react backup");
   const style = document.getElementById(id) || document.createElement('style');
   style.id = id;
   style.textContent = `
+/* Center trust credentials and align the Arabic desktop app heading */
+footer.store-footer .footer-bottom > salla-trust-badges.s-trust-badges-wrapper {
+    justify-content: center !important;
+    margin-inline: auto;
+}
+@media (min-width: 1024px) {
+    [dir="rtl"] footer.store-footer .footer-bottom > salla-apps-icons > h3 {
+        text-align: right !important;
+    }
+}
+
+/* Savings badge, including the currency icon */
+.dark #app.cart .s-cart-summary-card-bar-savings-badge {
+    background: #103b2b !important;
+    color: #a7f3d0 !important;
+}
+.dark #app.cart .s-cart-summary-card-bar-savings-badge :is(span, .sicon-sar) {
+    color: inherit !important;
+}
+
+/* Keep the verified review prompt readable with the existing light outline CTA */
+.dark #app .aali-product-page salla-verified-review .s-verified-review-container {
+    background: var(--dm-bg-sec, #222) !important;
+    border-color: #ffffff30 !important;
+}
+.dark #app .aali-product-page .s-verified-review-title {
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app .aali-product-page .s-verified-review-subtitle {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark #app .aali-product-page .s-verified-review-glow {
+    background: var(--dm-text-main, #fff) !important;
+    opacity: .05 !important;
+}
+.dark #app .aali-product-page .s-verified-review-image {
+    background: var(--dm-bg-main, #111) !important;
+}
+
+/* Product installment cards in dark mode */
+.dark #app .aali-product-page salla-installment :is(.s-installment-madfu-wrapper, .s-installment-emkan-wrapper, #tabbyPromoWrapper) {
+    background: var(--dm-bg-sec, #222) !important;
+    border-color: #ffffff30 !important;
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app .aali-product-page salla-installment :is(.s-installment-madfu-content-text, .s-installment-emkan-content-text, .sicon-sar) {
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app .aali-product-page salla-installment :is(.s-installment-emkan-content, .s-installment-madfu-content) img {
+    background: #fff;
+    padding: 3px;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
 /* Dark cart: offer details popover */
 .dark #app.cart .s-conditional-offer-banner .s-conditional-offer-tooltip {
     background: var(--dm-bg-sec, #222) !important;
