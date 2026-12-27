@@ -2,6 +2,45 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+/* Blog listing, category and author pages */
+.dark body:is(.blog-index, .blog-index-category, .blog-index-author) #app main :is(.post-entry, .cat-filter .dropdown__menu),
+.dark body.blog-single #app main .main-content.blog-category {
+    background-color: var(--dm-bg-sec, #222) !important;
+    color: var(--dm-text-main, #fff) !important;
+    border-color: #ffffff30 !important;
+}
+.dark body:is(.blog-index, .blog-index-category, .blog-index-author) #app main :is(nav h2, nav a, .main-content > .mb-6 h1, .post-entry__title, .post-entry__title a, .s-blog-tags-more, .cat-filter h2),
+.dark body.blog-single #app main .blog-category > h1 {
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark body:is(.blog-index, .blog-index-category, .blog-index-author, .blog-single) #app main :is(.post-entry, .blog-category) :is(.text-gray-500, .text-gray-500 a, .sicon-user, .sicon-calendar-date, .sicon-tag, .fix-align) {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark body.blog-single #app .blog-category article a[href],
+.dark body.page-single #app .single-page-cls .content-entry :is(p, li) a[href]:is(:not([class]), [class=""]):not([style]) {
+    color: var(--dm-text-main, #fff) !important;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+/* Custom GML contact card: leave the gold email action untouched */
+.dark body.page-single #app .content-entry .gml-contact-card {
+    background: var(--dm-bg-sec, #222) !important;
+}
+.dark body.page-single #app .content-entry .gml-contact-card :is(.gml-contact-title, a.gml-btn-whatsapp) {
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark body.page-single #app .content-entry .gml-contact-card .gml-contact-desc {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+
+/* Improve the white remove icon's contrast on the cart's coral button */
+.dark #app.cart .cart-item .remove-item-wrapper button.btn--delete {
+    background: #b42332 !important;
+    border-color: #b42332 !important;
+    color: #fff !important;
+}
+
 /* Fixed shipment tracking on dark receipts */
 .dark body.thank-you .s-order-shipments-cta {
     background: var(--dm-bg-sec, #222) !important;
