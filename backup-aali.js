@@ -5,6 +5,33 @@ console.log("aali react backup");
   const style = document.getElementById(id) || document.createElement('style');
   style.id = id;
   style.textContent = `
+/* Empty cart in dark mode */
+.dark body.cart .no-content-placeholder > .icon,
+.dark body.cart .no-content-placeholder > .icon::before {
+    color: var(--dm-text-main, #fff) !important;
+}
+
+.dark body.cart .no-content-placeholder > p {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+
+.dark body.cart .no-content-placeholder > a.btn--outline-primary {
+    color: var(--dm-text-sec, #ededed) !important;
+    border-color: currentColor !important;
+    background-color: transparent !important;
+}
+
+.dark body.cart .no-content-placeholder > a.btn--outline-primary:is(:hover, :focus-visible) {
+    background-color: var(--dm-text-sec, #ededed) !important;
+    color: var(--dm-bg-main, #111) !important;
+    border-color: var(--dm-text-sec, #ededed) !important;
+}
+
+/* Center each store feature's title and description */
+.s-block--features__item > :is(h4, p) {
+    text-align: center;
+}
+
 .rating-header.gradient-bg h2,
 .rating-header.gradient-bg p {
     color: var(--color-primary-reverse, #fff) !important;
