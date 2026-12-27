@@ -5,6 +5,41 @@ console.log("aali react backup");
   const style = document.getElementById(id) || document.createElement('style');
   style.id = id;
   style.textContent = `
+/* Dark cart: the submit ID and button class share one element. */
+.dark #app.cart .aali-cart-summary-card #s-cart-summary-card-submit.s-button-element {
+    background: var(--dm-text-main, #fff) !important;
+    color: var(--dm-bg-main, #111) !important;
+    border-color: transparent !important;
+}
+
+.dark #app.cart.btns-gradient .aali-cart-summary-card #s-cart-summary-card-submit.s-button-element {
+    background: linear-gradient(45deg, var(--gradient-second), var(--gradient-first)) !important;
+    color: var(--gradient-text-color, var(--dm-bg-main, #111)) !important;
+}
+
+.dark #app.cart .aali-cart-summary-card #s-cart-summary-card-submit.s-button-element .s-button-text {
+    color: inherit !important;
+}
+
+/* Dark cart: conditional offer banner */
+.dark #app.cart salla-conditional-offer.s-conditional-offer-root {
+    background: var(--dm-bg-sec, #222) !important;
+    border-color: color-mix(in srgb, var(--dm-text-sec, #eee) 25%, transparent) !important;
+}
+
+.dark #app.cart .s-conditional-offer-banner .s-conditional-offer-name {
+    color: var(--dm-text-main, #fff) !important;
+}
+
+.dark #app.cart .s-conditional-offer-banner :is(.s-conditional-offer-message, .s-conditional-offer-message .sicon-sar, .s-conditional-offer-info-trigger, .s-conditional-offer-info-icon) {
+    color: var(--dm-text-sec, #eee) !important;
+}
+
+.dark #app.cart .s-conditional-offer-banner .s-conditional-offer-badge-unmet {
+    background-color: var(--dm-text-sec, #eee) !important;
+    color: var(--dm-bg-main, #111) !important;
+}
+
 /* Empty cart in dark mode */
 .dark body.cart .no-content-placeholder > .icon,
 .dark body.cart .no-content-placeholder > .icon::before {
