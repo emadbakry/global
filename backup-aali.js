@@ -5,6 +5,24 @@ console.log("aali react backup");
   const style = document.getElementById(id) || document.createElement('style');
   style.id = id;
   style.textContent = `
+/* Dark order details: print and reorder */
+.dark #app .single-order-header-item button.s-button-primary-outline,
+.dark #app main:has(.single-order-header-item) .center-between button.s-button-primary-link {
+    color: var(--dm-text-main, #fff) !important;
+    border-color: currentColor !important;
+    background: transparent !important;
+}
+.dark #app main:has(.single-order-header-item) .bg-white:has(> .center-between button.s-button-primary-link) {
+    background: var(--dm-bg-sec, #222) !important;
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app main:has(.single-order-header-item) .center-between:has(button.s-button-primary-link) p {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark #app main:has(.single-order-header-item) :is(.single-order-header-item, .center-between) button:is(.s-button-primary-outline, .s-button-primary-link) :is(.s-button-text, i) {
+    color: inherit !important;
+}
+
 /* Dark orders list: filters, copy and review actions */
 .dark #app .s-orders-filters button:is(.s-button-light-outline, .s-button-primary-outline),
 .dark #app .s-orders-copy-to-clipboard-button button,
