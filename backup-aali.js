@@ -2,6 +2,16 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+/* Maison Rose: tile the light backdrop on the full-height Aali wrapper. */
+html.light body.app-body[style*="/other/368976798/"] > #app.app-inner {
+    background-color: inherit !important;
+    background-image: inherit !important;
+    background-size: 100% auto !important;
+    background-position: center top !important;
+    background-attachment: scroll !important;
+    background-repeat: repeat-y !important;
+}
+
 /* Blog listing, category and author pages */
 .dark body:is(.blog-index, .blog-index-category, .blog-index-author) #app main :is(.post-entry, .cat-filter .dropdown__menu),
 .dark body.blog-single #app main .main-content.blog-category {
