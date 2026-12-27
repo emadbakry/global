@@ -5,6 +5,75 @@ console.log("aali react backup");
   const style = document.getElementById(id) || document.createElement('style');
   style.id = id;
   style.textContent = `
+/* Dark cart: offer details popover */
+.dark #app.cart .s-conditional-offer-banner .s-conditional-offer-tooltip {
+    background: var(--dm-bg-sec, #222) !important;
+    color: var(--dm-text-sec, #ededed) !important;
+    border-color: color-mix(in srgb, currentColor 30%, transparent) !important;
+    box-shadow: 0 4px 18px #0006, 0 0 0 1px #ffffff30;
+}
+.dark #app.cart .s-conditional-offer-tooltip :is(.s-conditional-offer-tooltip-title, .s-conditional-offer-tier-title, .s-conditional-offer-tier-icon) {
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app.cart .s-conditional-offer-tooltip :is(.s-conditional-offer-tier-text, .sicon-sar) {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark #app.cart .s-conditional-offer-tooltip .s-conditional-offer-tier-icon {
+    background: var(--dm-bg-main, #111) !important;
+}
+
+/* Dark product actions and catalog cards */
+.dark #app :is(salla-add-product-button.aali-atc-btn, salla-add-product-button.aaliicon-add-to-cart-outer, salla-bought-together) button.s-button-primary.s-button-solid:not(:disabled, [aria-disabled="true"]) {
+    background: var(--dm-text-main, #fff) !important;
+    color: var(--dm-bg-main, #111) !important;
+    border-color: transparent !important;
+}
+.dark #app .aali-product-page button.s-verified-review-cta.s-button-outline {
+    background: transparent !important;
+    color: var(--dm-text-main, #fff) !important;
+    border-color: currentColor !important;
+}
+.dark #app :is(salla-add-product-button.aali-atc-btn, salla-add-product-button.aaliicon-add-to-cart-outer, salla-bought-together) button.s-button-primary.s-button-solid:not(:disabled, [aria-disabled="true"]) :is(.s-button-text, i),
+.dark #app .aali-product-page button.s-verified-review-cta.s-button-outline .s-button-text {
+    color: inherit !important;
+}
+
+/* Dark order details: print and reorder */
+.dark #app .single-order-header-item button.s-button-primary-outline,
+.dark #app main:has(.single-order-header-item) .center-between button.s-button-primary-link {
+    color: var(--dm-text-main, #fff) !important;
+    border-color: currentColor !important;
+    background: transparent !important;
+}
+.dark #app main:has(.single-order-header-item) .bg-white:has(> .center-between button.s-button-primary-link) {
+    background: var(--dm-bg-sec, #222) !important;
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app main:has(.single-order-header-item) .center-between:has(button.s-button-primary-link) p {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark #app main:has(.single-order-header-item) :is(.single-order-header-item, .center-between) button:is(.s-button-primary-outline, .s-button-primary-link) :is(.s-button-text, i) {
+    color: inherit !important;
+}
+
+/* Dark orders list: filters, copy and review actions */
+.dark #app .s-orders-filters button:is(.s-button-light-outline, .s-button-primary-outline),
+.dark #app .s-orders-copy-to-clipboard-button button,
+.dark #app button.s-orders-leave-review-btn {
+    background: transparent !important;
+    color: var(--dm-text-sec, #ededed) !important;
+    border-color: currentColor !important;
+}
+.dark #app .s-orders-filters button.s-button-primary-outline,
+.dark #app .s-orders-filters button.s-button-light-outline:hover,
+.dark #app button.s-orders-leave-review-btn:hover {
+    background: var(--dm-text-main, #fff) !important;
+    color: var(--dm-bg-main, #111) !important;
+}
+.dark #app :is(.s-orders-filters, .s-orders-copy-to-clipboard-button, .s-orders-leave-review-btn) :is(.s-button-text, span, i) {
+    color: inherit !important;
+}
+
 /* Mobile product gallery: square frame for fixed-height, contained photos. */
 @media (max-width: 640px) {
     .aali-product-page .pp-gallery.pp-images-static.pp-fit-contain .swiper-slide.magnify-wrapper:has(img.pp-gallery__img):not(:has(video, iframe, .plyr)) {
