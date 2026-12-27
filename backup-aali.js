@@ -5,6 +5,23 @@ console.log("aali react backup");
   const style = document.getElementById(id) || document.createElement('style');
   style.id = id;
   style.textContent = `
+/* Dark cart: offer details popover */
+.dark #app.cart .s-conditional-offer-banner .s-conditional-offer-tooltip {
+    background: var(--dm-bg-sec, #222) !important;
+    color: var(--dm-text-sec, #ededed) !important;
+    border-color: color-mix(in srgb, currentColor 30%, transparent) !important;
+    box-shadow: 0 4px 18px #0006, 0 0 0 1px #ffffff30;
+}
+.dark #app.cart .s-conditional-offer-tooltip :is(.s-conditional-offer-tooltip-title, .s-conditional-offer-tier-title, .s-conditional-offer-tier-icon) {
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app.cart .s-conditional-offer-tooltip :is(.s-conditional-offer-tier-text, .sicon-sar) {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark #app.cart .s-conditional-offer-tooltip .s-conditional-offer-tier-icon {
+    background: var(--dm-bg-main, #111) !important;
+}
+
 /* Dark product actions and catalog cards */
 .dark #app :is(salla-add-product-button.aali-atc-btn, salla-add-product-button.aaliicon-add-to-cart-outer, salla-bought-together) button.s-button-primary.s-button-solid:not(:disabled, [aria-disabled="true"]) {
     background: var(--dm-text-main, #fff) !important;
