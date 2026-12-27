@@ -5,6 +5,13 @@ console.log("aali react backup");
   const style = document.getElementById(id) || document.createElement('style');
   style.id = id;
   style.textContent = `
+/* Mobile product gallery: square frame for fixed-height, contained photos. */
+@media (max-width: 640px) {
+    .aali-product-page .pp-gallery.pp-images-static.pp-fit-contain .swiper-slide.magnify-wrapper:has(img.pp-gallery__img):not(:has(video, iframe, .plyr)) {
+        aspect-ratio: 1 / 1;
+    }
+}
+
 /* Empty cart in dark mode */
 .dark body.cart .no-content-placeholder > .icon,
 .dark body.cart .no-content-placeholder > .icon::before {
