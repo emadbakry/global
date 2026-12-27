@@ -5,6 +5,24 @@ console.log("aali react backup");
   const style = document.getElementById(id) || document.createElement('style');
   style.id = id;
   style.textContent = `
+/* Dark orders list: filters, copy and review actions */
+.dark #app .s-orders-filters button:is(.s-button-light-outline, .s-button-primary-outline),
+.dark #app .s-orders-copy-to-clipboard-button button,
+.dark #app button.s-orders-leave-review-btn {
+    background: transparent !important;
+    color: var(--dm-text-sec, #ededed) !important;
+    border-color: currentColor !important;
+}
+.dark #app .s-orders-filters button.s-button-primary-outline,
+.dark #app .s-orders-filters button.s-button-light-outline:hover,
+.dark #app button.s-orders-leave-review-btn:hover {
+    background: var(--dm-text-main, #fff) !important;
+    color: var(--dm-bg-main, #111) !important;
+}
+.dark #app :is(.s-orders-filters, .s-orders-copy-to-clipboard-button, .s-orders-leave-review-btn) :is(.s-button-text, span, i) {
+    color: inherit !important;
+}
+
 /* Mobile product gallery: square frame for fixed-height, contained photos. */
 @media (max-width: 640px) {
     .aali-product-page .pp-gallery.pp-images-static.pp-fit-contain .swiper-slide.magnify-wrapper:has(img.pp-gallery__img):not(:has(video, iframe, .plyr)) {
