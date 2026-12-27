@@ -2,6 +2,11 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+/* Keep the fixed shipment action above Aali's mobile navigation. */
+body.thank-you.mobile-nav-is-on .s-thank-you-page-wrapper .s-order-shipments-cta {
+    bottom: var(--mobile-nav-visible-height, 0px) !important;
+}
+
 /* Dark thank-you rewards: points and any other cards supplied by Salla */
 .dark #app .s-thank-you-page-wrapper .s-order-rewards-card {
     background: var(--dm-bg-sec, #222) !important;
