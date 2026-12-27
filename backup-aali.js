@@ -18,6 +18,10 @@
     border-color: #ffffff30 !important;
 }
 
+.dark #app .s-thank-you-page-wrapper .s-order-shipments-placeholder {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+
 /* Keep payment artwork legible on the dark receipt */
 .dark #app .s-thank-you-page-wrapper .s-order-payment-logo:has(img) {
     background: #fff !important;
