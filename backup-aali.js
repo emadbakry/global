@@ -5,6 +5,22 @@ console.log("aali react backup");
   const style = document.getElementById(id) || document.createElement('style');
   style.id = id;
   style.textContent = `
+/* Dark product actions and catalog cards */
+.dark #app :is(salla-add-product-button.aali-atc-btn, salla-add-product-button.aaliicon-add-to-cart-outer, salla-bought-together) button.s-button-primary.s-button-solid:not(:disabled, [aria-disabled="true"]) {
+    background: var(--dm-text-main, #fff) !important;
+    color: var(--dm-bg-main, #111) !important;
+    border-color: transparent !important;
+}
+.dark #app .aali-product-page button.s-verified-review-cta.s-button-outline {
+    background: transparent !important;
+    color: var(--dm-text-main, #fff) !important;
+    border-color: currentColor !important;
+}
+.dark #app :is(salla-add-product-button.aali-atc-btn, salla-add-product-button.aaliicon-add-to-cart-outer, salla-bought-together) button.s-button-primary.s-button-solid:not(:disabled, [aria-disabled="true"]) :is(.s-button-text, i),
+.dark #app .aali-product-page button.s-verified-review-cta.s-button-outline .s-button-text {
+    color: inherit !important;
+}
+
 /* Dark order details: print and reorder */
 .dark #app .single-order-header-item button.s-button-primary-outline,
 .dark #app main:has(.single-order-header-item) .center-between button.s-button-primary-link {
