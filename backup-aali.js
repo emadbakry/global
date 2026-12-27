@@ -1,3 +1,7 @@
+/* Additional dark storefront fixes */
+(() => {
+  const style = document.createElement("style");
+  style.textContent = `
 /* Fixed shipment tracking on dark receipts */
 .dark body.thank-you .s-order-shipments-cta {
     background: var(--dm-bg-sec, #222) !important;
@@ -19,10 +23,6 @@
     fill: currentColor !important;
 }
 
-/* Additional dark storefront fixes */
-(() => {
-  const style = document.createElement("style");
-  style.textContent = `
 /* Keep the fixed shipment action above Aali's mobile navigation. */
 body.thank-you.mobile-nav-is-on .s-thank-you-page-wrapper .s-order-shipments-cta {
     bottom: var(--mobile-nav-visible-height, 0px) !important;
