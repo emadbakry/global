@@ -2,6 +2,27 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+/* Fixed shipment tracking on dark receipts */
+.dark body.thank-you .s-order-shipments-cta {
+    background: var(--dm-bg-sec, #222) !important;
+    border-top-color: #ffffff30 !important;
+}
+.dark body.thank-you .s-order-shipments-cta .s-order-shipments-track-primary {
+    background: var(--dm-bg-main, #111) !important;
+    color: var(--dm-text-main, #fff) !important;
+    border-color: currentColor !important;
+}
+.dark body.thank-you .s-order-shipments-cta .s-order-shipments-track-primary[aria-disabled="true"] {
+    color: var(--dm-text-sec, #ededed) !important;
+    border-color: #ffffff40 !important;
+}
+.dark body.thank-you .s-order-shipments-cta .s-order-shipments-track-primary :is(span, svg) {
+    color: inherit !important;
+}
+.dark body.thank-you .s-order-shipments-cta .s-order-shipments-track-primary svg {
+    fill: currentColor !important;
+}
+
 /* Keep the fixed shipment action above Aali's mobile navigation. */
 body.thank-you.mobile-nav-is-on .s-thank-you-page-wrapper .s-order-shipments-cta {
     bottom: var(--mobile-nav-visible-height, 0px) !important;
