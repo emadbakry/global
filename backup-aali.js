@@ -2,6 +2,26 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+/* Dark thank-you rewards: points and any other cards supplied by Salla */
+.dark #app .s-thank-you-page-wrapper .s-order-rewards-card {
+    background: var(--dm-bg-sec, #222) !important;
+    border-color: #ffffff30 !important;
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app .s-thank-you-page-wrapper .s-order-rewards-card :is(.s-order-rewards-icon, .s-order-rewards-arrow, .s-order-rewards-copy b) {
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app .s-thank-you-page-wrapper .s-order-rewards-copy > span {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark #app .s-thank-you-page-wrapper .s-order-rewards-divider {
+    border-color: #ffffff30 !important;
+}
+
+.dark #app .s-thank-you-page-wrapper .s-order-shipments-placeholder {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+
 /* Keep payment artwork legible on the dark receipt */
 .dark #app .s-thank-you-page-wrapper .s-order-payment-logo:has(img) {
     background: #fff !important;
