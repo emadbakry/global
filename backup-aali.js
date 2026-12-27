@@ -2,6 +2,16 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+/* Keep payment artwork legible on the dark receipt */
+.dark #app .s-thank-you-page-wrapper .s-order-payment-logo:has(img) {
+    background: #fff !important;
+    border-radius: 5px;
+    box-shadow: 0 0 0 2px #fff;
+}
+.dark #app .s-thank-you-page-wrapper .s-order-payment-logo img {
+    object-fit: contain;
+}
+
 /* Brand index and product recommendation */
 .dark #app main:has(.brands-nav__item) h1,
 .dark #app .aali-product-page .s-reviews-summary-recommendation-percentage {
