@@ -2,6 +2,81 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+/* Aali React: account order details */
+.dark #app main:has(.single-order-header-item) :is(tr:has(> .single-order-header-item), .shipping-orders > .bg-white) {
+    background: var(--dm-bg-sec, #222) !important;
+    border-color: #ffffff30 !important;
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app .single-order-header-item .text-gray-400,
+.dark #app .shipping-orders .order-item .w-40 {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark #app main:has(.single-order-header-item) .shipping-orders > .bg-white:not(.order-item) img {
+    background: #fff;
+    border-radius: 5px;
+    padding: 3px;
+}
+.dark #app main:has(.single-order-header-item) .s-order-totals-card-cashback {
+    background: var(--dm-bg-main, #111) !important;
+    border-color: #ffffff30 !important;
+}
+.dark #app .s-order-totals-card-cashback :is(.s-order-totals-card-cashback-label, .s-order-totals-card-cashback-hint, .sicon-wallet) {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark #app .s-order-totals-card-cashback-credited :is(.s-order-totals-card-cashback-amount, .s-order-totals-card-cashback-chip) {
+    color: #a7f3d0 !important;
+}
+.dark #app .s-order-totals-card-cashback-credited .s-order-totals-card-cashback-chip {
+    background: #103b2b !important;
+}
+
+/* Verified buyer review card */
+.dark #app .aali-product-page .s-verified-review-badge {
+    background: var(--dm-bg-main, #111) !important;
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app .aali-product-page :is(.s-verified-review-order, .s-verified-review-loyalty) {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark #app .aali-product-page salla-verified-review button.s-verified-review-cta.s-button-outline,
+.dark .s-rating-modal-wrap .s-rating-modal-footer button.s-button-primary {
+    background: var(--dm-text-main, #fff) !important;
+    color: var(--dm-bg-main, #111) !important;
+    border-color: transparent !important;
+}
+.dark .s-rating-modal-wrap .s-rating-modal-footer button.s-button-primary .s-button-text {
+    color: inherit !important;
+}
+
+/* Salla mounts the rating modal outside #app */
+.dark .s-rating-modal-wrap .s-modal-body {
+    background: var(--dm-bg-sec, #222) !important;
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark .s-rating-modal-wrap :is(.s-modal-title, .s-rating-modal-title, .s-placeholder-title, .s-rating-modal-contact p) {
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark .s-rating-modal-wrap :is(.s-modal-close, .s-rating-modal-comment, .filepond--drop-label, .s-rating-modal-contact, .s-rating-modal-rounded-icon) {
+    background: var(--dm-bg-main, #111) !important;
+    color: var(--dm-text-main, #fff) !important;
+    border-color: #ffffff45 !important;
+}
+.dark .s-rating-modal-wrap :is(.s-rating-modal-subtitle, .s-rating-modal-filepond-placeholder, .s-rating-modal-upload-count, .s-placeholder-description),
+.dark .s-rating-modal-wrap .s-rating-modal-comment::placeholder {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark .s-rating-modal-wrap .s-rating-modal-contact-icons > span {
+    background: var(--dm-text-main, #fff) !important;
+    color: var(--dm-bg-main, #111) !important;
+}
+.dark .s-rating-modal-wrap .s-rating-modal-loyalty-points-note-container {
+    background: #103b2b !important;
+}
+.dark .s-rating-modal-wrap :is(.s-rating-modal-loyalty-points-note-text, .s-rating-modal-loyalty-points-note-icon) {
+    color: #a7f3d0 !important;
+}
+
 /* Keep Aali's fallback icon only when Salla has no inline icon. */
 @media (max-width: 640px) {
     .aali-product-page .pp-purchase__price:has(salla-quick-buy) .aali-atc-btn.s-add-product-button-with-quick-buy .s-add-product-button-main > salla-button .s-button-text:has(> svg)::before {
