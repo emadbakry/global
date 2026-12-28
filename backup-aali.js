@@ -2,6 +2,13 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+/* Keep Aali's fallback icon only when Salla has no inline icon. */
+@media (max-width: 640px) {
+    .aali-product-page .pp-purchase__price:has(salla-quick-buy) .aali-atc-btn.s-add-product-button-with-quick-buy .s-add-product-button-main > salla-button .s-button-text:has(> svg)::before {
+        content: none !important;
+    }
+}
+
 .dark .s-cashback-banner-value {
     color: var(--dm-text-sec, #ededed) !important;
 }
