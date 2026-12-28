@@ -31,15 +31,6 @@
     background: #103b2b !important;
 }
 
-/* Verified buyer review card */
-.dark #app .aali-product-page .s-verified-review-badge {
-    background: var(--dm-bg-main, #111) !important;
-    color: var(--dm-text-main, #fff) !important;
-}
-.dark #app .aali-product-page :is(.s-verified-review-order, .s-verified-review-loyalty) {
-    color: var(--dm-text-sec, #ededed) !important;
-}
-.dark #app .aali-product-page salla-verified-review button.s-verified-review-cta.s-button-outline,
 .dark .s-rating-modal-wrap .s-rating-modal-footer button.s-button-primary {
     background: var(--dm-text-main, #fff) !important;
     color: var(--dm-bg-main, #111) !important;
@@ -292,23 +283,40 @@ footer.store-footer .footer-bottom > salla-trust-badges.s-trust-badges-wrapper {
     color: inherit !important;
 }
 
-/* Keep the verified review prompt readable with the existing light outline CTA */
+/* Verified reviews: buyer proof, order metadata, rewards and rating action */
 .dark #app .aali-product-page salla-verified-review .s-verified-review-container {
     background: var(--dm-bg-sec, #222) !important;
     border-color: #ffffff30 !important;
-}
-.dark #app .aali-product-page .s-verified-review-title {
     color: var(--dm-text-main, #fff) !important;
 }
-.dark #app .aali-product-page .s-verified-review-subtitle {
+.dark #app .aali-product-page salla-verified-review .s-verified-review-container .s-verified-review-badge {
+    background: #103b2b !important;
+    color: #a7f3d0 !important;
+}
+.dark #app .aali-product-page salla-verified-review .s-verified-review-badge :is(.s-verified-review-badge-icon, svg, path) {
+    color: inherit !important;
+    fill: currentColor !important;
+}
+.dark #app .aali-product-page salla-verified-review .s-verified-review-container :is(.s-verified-review-order, .s-verified-review-subtitle) {
     color: var(--dm-text-sec, #ededed) !important;
 }
-.dark #app .aali-product-page .s-verified-review-glow {
+.dark #app .aali-product-page salla-verified-review .s-verified-review-container :is(.s-verified-review-title, .s-verified-review-loyalty) {
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app .aali-product-page salla-verified-review .s-verified-review-glow {
     background: var(--dm-text-main, #fff) !important;
     opacity: .05 !important;
 }
-.dark #app .aali-product-page .s-verified-review-image {
+.dark #app .aali-product-page salla-verified-review .s-verified-review-image {
     background: var(--dm-bg-main, #111) !important;
+}
+.dark #app .aali-product-page salla-verified-review .s-verified-review-actions button.s-verified-review-cta {
+    background: var(--dm-text-main, #fff) !important;
+    color: var(--dm-bg-main, #111) !important;
+    border-color: transparent !important;
+}
+.dark #app .aali-product-page salla-verified-review .s-verified-review-actions button.s-verified-review-cta .s-button-text {
+    color: inherit !important;
 }
 
 /* Product installment cards in dark mode */
@@ -350,13 +358,7 @@ footer.store-footer .footer-bottom > salla-trust-badges.s-trust-badges-wrapper {
     color: var(--dm-bg-main, #111) !important;
     border-color: transparent !important;
 }
-.dark #app .aali-product-page button.s-verified-review-cta.s-button-outline {
-    background: transparent !important;
-    color: var(--dm-text-main, #fff) !important;
-    border-color: currentColor !important;
-}
-.dark #app :is(salla-add-product-button.aali-atc-btn, salla-add-product-button.aaliicon-add-to-cart-outer, salla-bought-together) button.s-button-primary.s-button-solid:not(:disabled, [aria-disabled="true"]) :is(.s-button-text, i),
-.dark #app .aali-product-page button.s-verified-review-cta.s-button-outline .s-button-text {
+.dark #app :is(salla-add-product-button.aali-atc-btn, salla-add-product-button.aaliicon-add-to-cart-outer, salla-bought-together) button.s-button-primary.s-button-solid:not(:disabled, [aria-disabled="true"]) :is(.s-button-text, i) {
     color: inherit !important;
 }
 
