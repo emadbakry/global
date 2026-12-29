@@ -2,6 +2,13 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+/* Keep the open account menu above the mobile cart and bottom navigation. */
+@media (max-width: 1023px) {
+  #app.cart #mainnav > .inner:has(.s-user-menu-toggler.opened .s-user-menu-dropdown) {
+    z-index: 51 !important;
+  }
+}
+
 /* Aali React: account order details */
 .dark #app main:has(.single-order-header-item) :is(tr:has(> .single-order-header-item), .shipping-orders > .bg-white) {
     background: var(--dm-bg-sec, #222) !important;
