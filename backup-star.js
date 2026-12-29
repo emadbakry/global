@@ -5,7 +5,7 @@ console.log("star react backup");
 (() => {
     const applyFix = () => {
         // متجر آي براند فقط
-        if (String(salla.config.get('store.id')) !== '1382381491') return;
+        if (String(salla.config.get('store.id')) !== '1972477543') return;
 
         // أجهزة iOS فقط
         const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
