@@ -2,6 +2,17 @@
 (() => {
   const style = document.createElement("style");
   style.textContent = `
+/* Keep the floating SBC seal clear of mobile purchase controls. */
+@media (max-width: 1023px) {
+  body.product-single .sbc-verify-seal .sbc-seal-frame {
+    bottom: 180px !important;
+  }
+
+  body.cart:has(.aali-cart-summary-card.s-cart-summary-card--mobile) .sbc-verify-seal .sbc-seal-frame {
+    bottom: calc(200px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
 /* Keep the open account menu above the mobile cart and bottom navigation. */
 @media (max-width: 1023px) {
   #app.cart .s-user-menu-relative-dropdown:has(.s-user-menu-toggler.opened .s-user-menu-dropdown),
