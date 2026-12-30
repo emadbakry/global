@@ -127,55 +127,32 @@ console.log("star react backup");
     `;
     document.head.appendChild(style);
 
-    let active, timer, recovery;
-    const guest = () => window.salla?.config?.isGuest?.() === true;
-    const clear = () => {
-        clearTimeout(timer);
+    let recovery, bound = false;
+    const reset = () => {
         recovery?.remove();
         recovery = null;
-        active = null;
-    };
-    const restore = () => {
-        const button = active;
-        clear();
-        if (button?.isConnected && !button.disabled && guest()) {
-            button.setAttribute('data-star-retry', '');
-        }
+        document.querySelector(selector)?.removeAttribute('data-star-retry');
     };
 
     document.addEventListener('click', (e) => {
         const button = e.target.closest?.(selector);
         if (!button || button.disabled) return;
-        button.removeAttribute('data-star-retry');
-        clear();
-        if (!guest()) return;
-        active = button;
-        // No login event: the SDK may have failed or still be awaiting a response.
-        timer = setTimeout(() => {
-            restore();
-            if (!button.hasAttribute('data-star-retry') || !button.querySelector('.s-button-loader')) return;
-            // If React is still waiting, offer a user-initiated reset, never an automatic retry.
-            recovery = document.createElement('button');
-            recovery.type = 'button';
-            recovery.textContent = document.documentElement.lang.startsWith('ar')
-                ? 'تعذّر المتابعة؟ حدّث السلة' : 'Having trouble? Refresh cart';
-            recovery.style.cssText = 'display:block;margin:8px auto;text-decoration:underline;color:inherit';
-            recovery.onclick = () => window.location.reload();
-            button.after(recovery);
-        }, 10000);
+        if (window.salla?.config?.isGuest?.() !== true) return reset();
+        if (!bound && window.salla.event?.on) {
+            window.salla.event.on('auth::logged.in', reset);
+            bound = true;
+        }
+        // Keep the label available even if login never opens or emits an event.
+        button.setAttribute('data-star-retry', '');
+        if (recovery?.previousElementSibling === button) return;
+        recovery?.remove();
+        recovery = document.createElement('button');
+        recovery.type = 'button';
+        recovery.textContent = document.documentElement.lang.startsWith('ar')
+            ? 'تعذّر المتابعة؟ حدّث السلة' : 'Having trouble? Refresh cart';
+        recovery.style.cssText = 'display:block;margin:8px auto;text-decoration:underline;color:inherit';
+        recovery.onclick = () => window.location.reload();
+        button.after(recovery);
     }, true);
 
-    const init = () => {
-        const event = window.salla?.event;
-        if (!event?.on) return setTimeout(init, 500);
-        event.on('login::open', (options) => {
-            if (active && options?.source === 'cart-submit') restore();
-        });
-        event.on('salla-login::dismissed', () => { if (active) restore(); });
-        event.on('auth::logged.in', () => {
-            clear();
-            document.querySelector(selector)?.removeAttribute('data-star-retry');
-        });
-    };
-    init();
 })();
