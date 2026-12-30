@@ -170,3 +170,37 @@ console.log("star react backup");
         button.querySelector('.s-button-text')?.classList.add('s-button-hide');
     }, true);
 })();
+
+/* iBrand web: retry only a login already requested by Salla checkout. */
+(() => {
+    const init = () => {
+        const { config, event, cart } = window.salla;
+        if (String(config.get('store.id')) !== '1972477543' || config.isMobileApp?.()) return;
+        if (typeof cart?.loginOnCartPage !== 'function' || !event?.on) return;
+        const selector = 'button#s-cart-summary-card-submit.star-cart-summary-submit';
+        let retryButton;
+        const clear = () => { retryButton = null; };
+        event.on('auth::logged.in', clear);
+        event.on('login::open', options => {
+            retryButton = options?.source === 'cart-submit'
+                ? document.querySelector(selector) : null;
+        });
+        document.addEventListener('click', e => {
+            if (!retryButton || e.target.closest?.(selector) !== retryButton ||
+                retryButton.disabled || !config.isGuest() || e.defaultPrevented) return;
+            if (document.querySelector('.s-login-modal iframe')?.offsetWidth) return;
+            if (![...document.querySelectorAll('form[id^="item-"]')].every(form => form.reportValidity())) {
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+            }
+            // Salla replaces the cancelled login listener and resumes checkout after auth.
+            cart.loginOnCartPage();
+            e.preventDefault();
+            e.stopPropagation();
+        }, true);
+    };
+    if (window.salla?.event?.on && window.salla?.config?.get?.('store.id')) init();
+    else if (window.salla?.onReady) window.salla.onReady(init);
+    else document.addEventListener('salla::ready', init, { once: true });
+})();
