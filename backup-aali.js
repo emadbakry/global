@@ -700,3 +700,59 @@ footer.store-footer .footer-bottom > salla-trust-badges.s-trust-badges-wrapper {
 `;
   if (!style.isConnected) document.head.appendChild(style);
 })();
+
+/* React cart: cap the spinner, never unlock or resubmit a pending checkout. */
+(() => {
+    const selector = 'button#s-cart-summary-card-submit.aali-cart-summary-submit';
+    const timers = new WeakMap();
+    const invalid = new WeakSet();
+    const stop = button => {
+        clearTimeout(timers.get(button));
+        timers.delete(button);
+        const loader = button.querySelector(':scope > .s-button-loader');
+        if (!loader) return;
+        loader.classList.remove('s-button-loader');
+        loader.setAttribute('data-cart-spinner', '');
+        button.querySelector('.s-button-text')?.classList.remove('s-button-hide');
+    };
+    const sync = button => {
+        if (!button.querySelector(':scope > .s-button-loader') || invalid.has(button)) {
+            stop(button);
+        } else if (!timers.has(button)) {
+            timers.set(button, setTimeout(() => stop(button), 3000));
+        }
+    };
+    // Follow the actual loading class across React navigation and remounts.
+    let current;
+    const changes = new MutationObserver(() => { if (current) sync(current); });
+    const attach = () => {
+        const button = document.querySelector(selector);
+        if (button === current) return;
+        changes.disconnect();
+        current = button;
+        if (!button) return;
+        changes.observe(button, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+        sync(button);
+    };
+    new MutationObserver(() => {
+        if (!current?.isConnected && (current || document.getElementById('s-cart-summary-card-submit'))) attach();
+    }).observe(document.documentElement, { childList: true, subtree: true });
+    attach();
+
+    document.addEventListener('invalid', e => {
+        if (!current || !e.target.closest('form[id^="item-"]')) return;
+        invalid.add(current);
+        stop(current);
+    }, true);
+    document.addEventListener('click', e => {
+        const button = e.target.closest?.(selector);
+        if (!button || button.disabled) return;
+        invalid.delete(button);
+        // React can reuse the same spinner on retry.
+        const loader = button.querySelector(':scope > [data-cart-spinner]');
+        if (!loader) return;
+        loader.removeAttribute('data-cart-spinner');
+        loader.classList.add('s-button-loader');
+        button.querySelector('.s-button-text')?.classList.add('s-button-hide');
+    }, true);
+})();
