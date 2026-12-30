@@ -114,3 +114,48 @@ console.log("star react backup");
     observer.observe(document.body, { childList: true, subtree: true });
     document.querySelectorAll(target).forEach(mount);
 })();
+
+/* Star React: clear stale guest checkout loading after 3 seconds.
+   Keep React's nodes, validation and in-flight submit guard intact. */
+(() => {
+    const selector = 'button#s-cart-summary-card-submit.star-cart-summary-submit';
+    const guest = () => window.salla?.config?.isGuest?.() === true;
+    const watching = new WeakSet();
+
+    document.addEventListener('click', (event) => {
+        const button = event.target.closest?.(selector);
+        if (!button || button.disabled || !guest() || watching.has(button)) return;
+
+        // React may reuse the previous spinner on the next attempt.
+        const previous = button.querySelector(':scope > [data-star-spinner]');
+        if (previous) {
+            previous.removeAttribute('data-star-spinner');
+            previous.classList.add('s-button-loader');
+            button.querySelector('.s-button-text')?.classList.add('s-button-hide');
+        }
+
+        watching.add(button);
+        let timer;
+        const observe = () => {
+            const loader = button.querySelector(':scope > .s-button-loader');
+            if (!loader) return;
+            observer.disconnect();
+            clearTimeout(timer);
+            setTimeout(() => {
+                watching.delete(button);
+                if (!button.isConnected || !guest() || loader.parentNode !== button ||
+                    !loader.classList.contains('s-button-loader')) return;
+                button.querySelector('.s-button-text')?.classList.remove('s-button-hide');
+                loader.classList.remove('s-button-loader');
+                loader.setAttribute('data-star-spinner', '');
+            }, 3000);
+        };
+        const observer = new MutationObserver(observe);
+        observer.observe(button, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+        timer = setTimeout(() => {
+            observer.disconnect();
+            watching.delete(button);
+        }, 3000);
+        observe();
+    }, true);
+})();
