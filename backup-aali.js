@@ -756,3 +756,29 @@ footer.store-footer .footer-bottom > salla-trust-badges.s-trust-badges-wrapper {
         button.querySelector('.s-button-text')?.classList.add('s-button-hide');
     }, true);
 })();
+
+/* Aali React builds before native --dm-bg-image support. */
+(() => {
+  const applyDarkBackground = () => {
+    const raw = window.salla?.config?.get?.('theme.settings.dm_bg_image');
+    const src = typeof raw === 'string' ? raw : raw?.url || raw?.src || raw?.image || raw?.value;
+    if (typeof src !== 'string' || !src.trim()) return;
+    let url;
+    try { url = new URL(src.trim(), location.origin); } catch { return; }
+    if (url.protocol !== 'https:' || !/^(https:\/\/|\/)/i.test(src.trim())) return;
+
+    const style = document.createElement('style');
+    style.textContent = `
+      html.dark:not([style*="--dm-bg-image:"]) body.app-body > #app.app-inner {
+        background-size: 100% auto !important;
+        background-position: center top !important;
+        background-repeat: repeat-y !important;
+        background-attachment: scroll !important;
+      }
+    `;
+    document.head.appendChild(style);
+    style.sheet?.cssRules[0]?.style.setProperty('background-image', 'url("' + url.href + '")', 'important');
+  };
+  if (window.salla?.onReady) window.salla.onReady(applyDarkBackground);
+  else document.addEventListener('salla::ready', applyDarkBackground, { once: true });
+})();
