@@ -115,44 +115,47 @@ console.log("star react backup");
     document.querySelectorAll(target).forEach(mount);
 })();
 
-/* Star React guest checkout: retire once the theme controls loading explicitly.
-   Never submit on behalf of the visitor or bypass React's in-flight guard. */
+/* Star React: clear stale guest checkout loading after 3 seconds.
+   Keep React's nodes, validation and in-flight submit guard intact. */
 (() => {
     const selector = 'button#s-cart-summary-card-submit.star-cart-summary-submit';
-    const style = document.createElement('style');
-    style.textContent = `
-        ${selector}[data-star-retry]:not(:disabled) { pointer-events: auto !important; }
-        ${selector}[data-star-retry] > .s-button-loader { display: none !important; }
-        ${selector}[data-star-retry] > .s-button-text { display: inline !important; visibility: visible !important; opacity: 1 !important; }
-    `;
-    document.head.appendChild(style);
+    const guest = () => window.salla?.config?.isGuest?.() === true;
+    const watching = new WeakSet();
 
-    let recovery, bound = false;
-    const reset = () => {
-        recovery?.remove();
-        recovery = null;
-        document.querySelector(selector)?.removeAttribute('data-star-retry');
-    };
+    document.addEventListener('click', (event) => {
+        const button = event.target.closest?.(selector);
+        if (!button || button.disabled || !guest() || watching.has(button)) return;
 
-    document.addEventListener('click', (e) => {
-        const button = e.target.closest?.(selector);
-        if (!button || button.disabled) return;
-        if (window.salla?.config?.isGuest?.() !== true) return reset();
-        if (!bound && window.salla.event?.on) {
-            window.salla.event.on('auth::logged.in', reset);
-            bound = true;
+        // React may reuse the previous spinner on the next attempt.
+        const previous = button.querySelector(':scope > [data-star-spinner]');
+        if (previous) {
+            previous.removeAttribute('data-star-spinner');
+            previous.classList.add('s-button-loader');
+            button.querySelector('.s-button-text')?.classList.add('s-button-hide');
         }
-        // Keep the label available even if login never opens or emits an event.
-        button.setAttribute('data-star-retry', '');
-        if (recovery?.previousElementSibling === button) return;
-        recovery?.remove();
-        recovery = document.createElement('button');
-        recovery.type = 'button';
-        recovery.textContent = document.documentElement.lang.startsWith('ar')
-            ? 'تعذّر المتابعة؟ حدّث السلة' : 'Having trouble? Refresh cart';
-        recovery.style.cssText = 'display:block;margin:8px auto;text-decoration:underline;color:inherit';
-        recovery.onclick = () => window.location.reload();
-        button.after(recovery);
-    }, true);
 
+        watching.add(button);
+        let timer;
+        const observe = () => {
+            const loader = button.querySelector(':scope > .s-button-loader');
+            if (!loader) return;
+            observer.disconnect();
+            clearTimeout(timer);
+            setTimeout(() => {
+                watching.delete(button);
+                if (!button.isConnected || !guest() || loader.parentNode !== button ||
+                    !loader.classList.contains('s-button-loader')) return;
+                button.querySelector('.s-button-text')?.classList.remove('s-button-hide');
+                loader.classList.remove('s-button-loader');
+                loader.setAttribute('data-star-spinner', '');
+            }, 3000);
+        };
+        const observer = new MutationObserver(observe);
+        observer.observe(button, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+        timer = setTimeout(() => {
+            observer.disconnect();
+            watching.delete(button);
+        }, 3000);
+        observe();
+    }, true);
 })();
