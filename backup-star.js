@@ -114,3 +114,41 @@ console.log("star react backup");
     observer.observe(document.body, { childList: true, subtree: true });
     document.querySelectorAll(target).forEach(mount);
 })();
+
+/* Star React: restore the guest checkout button after cancelled login.
+   Remove once StarCartSummaryCard passes loading={submitting}. */
+(() => {
+    const selector = 'button#s-cart-summary-card-submit.star-cart-summary-submit';
+    const init = () => {
+        const { event, config } = window.salla;
+        let pending;
+        const style = document.createElement('style');
+        style.textContent = `
+            ${selector}[data-star-retry]:not(:disabled) { pointer-events: auto !important; }
+            ${selector}[data-star-retry] > .s-button-loader { display: none !important; }
+            ${selector}[data-star-retry] > .s-button-text { visibility: visible !important; opacity: 1 !important; }
+        `;
+        document.head.appendChild(style);
+
+        event.on('login::open', (options) => {
+            pending = options?.source === 'cart-submit' && options.pendingCartSubmit
+                ? document.querySelector(selector) : null;
+        });
+        event.on('auth::logged.in', () => { pending = null; });
+        event.on('salla-login::dismissed', () => {
+            const button = pending;
+            pending = null;
+            if (button?.isConnected && config.isGuest() && !button.disabled) {
+                button.setAttribute('data-star-retry', '');
+            }
+        });
+        document.addEventListener('click', (e) => {
+            e.target.closest?.(selector)?.removeAttribute('data-star-retry');
+        }, true);
+    };
+    const ready = () => {
+        if (typeof window.salla?.onReady === 'function') window.salla.onReady(init);
+        else setTimeout(ready, 250);
+    };
+    ready();
+})();
