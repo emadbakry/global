@@ -782,3 +782,85 @@ footer.store-footer .footer-bottom > salla-trust-badges.s-trust-badges-wrapper {
   if (window.salla?.onReady) window.salla.onReady(applyDarkBackground);
   else document.addEventListener('salla::ready', applyDarkBackground, { once: true });
 })();
+
+/* Aali React: product groups (type "group_products") lose their choices.
+   The theme shows them only when has_bundle_products is set, and the product API
+   doesn't send that field. Mount Salla's own bundle picker until the theme checks
+   bundle.sections instead; once the theme renders the picker, this does nothing. */
+(() => {
+  const tag = 'salla-multiple-bundle-product';
+  const style = document.createElement('style');
+  style.textContent = `
+.dark #app .aali-product-page salla-multiple-bundle-product .s-accordion-wrapper {
+    background: var(--dm-bg-sec, #222) !important;
+}
+.dark #app .aali-product-page salla-multiple-bundle-product .s-multiple-bundle-product-card {
+    border-color: #ffffff30 !important;
+}
+.dark #app .aali-product-page salla-multiple-bundle-product :is(h2, h2 a, .s-multiple-bundle-product-price) {
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app .aali-product-page salla-multiple-bundle-product .s-accordion-head-wrapper-toggle:not(.active) :is(.s-accordion-head-wrapper-toggle-icon, .s-accordion-head-wrapper-toggle-icon *) {
+    color: var(--dm-text-main, #fff) !important;
+    fill: currentColor !important;
+}
+.dark #app .aali-product-page salla-multiple-bundle-product :is([slot="note"], [slot="progress"], .s-multiple-bundle-product-price-discount) {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+`;
+  document.head.appendChild(style);
+
+  const requests = new Map();
+  const load = id => {
+    if (!requests.has(id)) {
+      const fetchBundle = () => window.salla.product.getDetails(id, ['bundle']).then(res => res?.data);
+      requests.set(id, fetchBundle()
+        .catch(() => new Promise(done => setTimeout(done, 2000)).then(fetchBundle))
+        .catch(() => null));
+    }
+    return requests.get(id);
+  };
+  const started = new WeakMap();
+  // Adding nodes before React hydrates the form would make it rebuild the page.
+  const isHydrated = form => Object.keys(form).some(key => key.startsWith('__react'));
+
+  const sync = form => {
+    const id = form.querySelector(':scope > input[name="id"]')?.value;
+    const isGroup = !!form.querySelector('salla-add-product-button[product-type="group_products"]');
+    const native = form.querySelector(tag + ':not([data-aali-bundle])');
+    const ours = form.querySelector(tag + '[data-aali-bundle]');
+    if (ours && (native || !isGroup || ours.dataset.aaliBundle !== id)) ours.remove();
+    if (!id || !isGroup || native || ours?.isConnected) return;
+
+    if (!started.has(form)) started.set(form, Date.now());
+    if (!isHydrated(form) && Date.now() - started.get(form) < 5000) {
+      setTimeout(schedule, 200);
+      return;
+    }
+    load(id).then(product => {
+      if (!product?.bundle?.sections?.length || !form.isConnected) return;
+      if (form.querySelector(tag) || form.querySelector(':scope > input[name="id"]')?.value !== id) return;
+      const picker = document.createElement(tag);
+      picker.dataset.aaliBundle = id;
+      picker.setAttribute('bundle-sections', JSON.stringify({ bundle: product.bundle }));
+      form.insertBefore(picker, form.querySelector(':scope > .pp-purchase'));
+    });
+  };
+
+  let frame = 0;
+  function schedule() {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      document.querySelectorAll('form.aali-product-form').forEach(sync);
+    });
+  }
+  const start = () => {
+    new MutationObserver(schedule).observe(document.documentElement, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['product-type']
+    });
+    schedule();
+  };
+  if (window.salla?.onReady) window.salla.onReady(start);
+  else document.addEventListener('salla::ready', start, { once: true });
+})();
