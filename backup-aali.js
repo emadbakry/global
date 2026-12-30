@@ -847,3 +847,25 @@ footer.store-footer .footer-bottom > salla-trust-badges.s-trust-badges-wrapper {
   if (window.salla?.onReady) window.salla.onReady(start);
   else document.addEventListener('salla::ready', start, { once: true });
 })();
+
+/* Aali React: clear homepage header merge after client-side navigation. */
+(() => {
+    const app = document.getElementById('app');
+    const body = document.body;
+    if (!app || !body || app === body) return;
+
+    const clearStaleMerge = () => {
+        if (body.classList.contains('index')) return;
+        for (const root of [body, app]) {
+            if (root.classList.contains('header-merged')) {
+                root.classList.remove('header-merged');
+            }
+        }
+    };
+
+    const observer = new MutationObserver(clearStaleMerge);
+    for (const root of [body, app]) {
+        observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+    }
+    clearStaleMerge();
+})();
