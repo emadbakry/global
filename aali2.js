@@ -1890,3 +1890,53 @@ setTimeout(() => {
 	}
 	window.addEventListener("load", boot);
 })();
+
+
+/* Product page: the sticky purchase bar can be taller than the space the theme
+   leaves under the floating buttons, so WhatsApp covers the price and
+   scroll-to-top covers the quantity. Lift both just above the bar. */
+(function () {
+	var gap = 10;
+	var fabSelector = "#app.product-single .wa-widget, #app.product-single .scroll-progress-wrapper";
+	var frame = 0;
+
+	function getLift(fab, bar) {
+		if (!bar || getComputedStyle(bar).position !== "fixed") return 0;
+		var barRect = bar.getBoundingClientRect();
+		var fabRect = fab.getBoundingClientRect();
+		var isBarShown = barRect.height > 0 && barRect.top < window.innerHeight && barRect.bottom > window.innerHeight / 2;
+		if (!isBarShown || fabRect.right <= barRect.left || fabRect.left >= barRect.right) return 0;
+		// "bottom" is the theme's own offset; the lift is a margin, so it never feeds back into it.
+		var bottom = parseFloat(getComputedStyle(fab).bottom);
+		return Math.max(0, Math.ceil(window.innerHeight - barRect.top + gap - bottom)) || 0;
+	}
+
+	function update() {
+		frame = 0;
+		var bar = document.querySelector(".sticky-product-bar");
+		document.querySelectorAll(fabSelector).forEach(function (fab) {
+			var margin = getLift(fab, bar);
+			if (margin) fab.style.setProperty("margin-bottom", margin + "px", "important");
+			else fab.style.removeProperty("margin-bottom");
+		});
+	}
+
+	function schedule() {
+		if (!frame) frame = requestAnimationFrame(update);
+	}
+
+	function init() {
+		var bar = document.querySelector("#app.product-single .sticky-product-bar");
+		if (!bar) return;
+		if (typeof ResizeObserver !== "undefined") new ResizeObserver(schedule).observe(bar);
+		window.addEventListener("scroll", schedule, { passive: true });
+		window.addEventListener("resize", schedule);
+		document.addEventListener("transitionend", function (event) {
+			if (event.target === bar || (event.target.matches && event.target.matches(fabSelector))) schedule();
+		});
+		schedule();
+	}
+
+	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+	else init();
+})();
