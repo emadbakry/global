@@ -115,40 +115,67 @@ console.log("star react backup");
     document.querySelectorAll(target).forEach(mount);
 })();
 
-/* Star React: restore the guest checkout button after cancelled login.
-   Remove once StarCartSummaryCard passes loading={submitting}. */
+/* Star React guest checkout: retire once the theme controls loading explicitly.
+   Never submit on behalf of the visitor or bypass React's in-flight guard. */
 (() => {
     const selector = 'button#s-cart-summary-card-submit.star-cart-summary-submit';
-    const init = () => {
-        const { event, config } = window.salla;
-        let pending;
-        const style = document.createElement('style');
-        style.textContent = `
-            ${selector}[data-star-retry]:not(:disabled) { pointer-events: auto !important; }
-            ${selector}[data-star-retry] > .s-button-loader { display: none !important; }
-            ${selector}[data-star-retry] > .s-button-text { visibility: visible !important; opacity: 1 !important; }
-        `;
-        document.head.appendChild(style);
+    const style = document.createElement('style');
+    style.textContent = `
+        ${selector}[data-star-retry]:not(:disabled) { pointer-events: auto !important; }
+        ${selector}[data-star-retry] > .s-button-loader { display: none !important; }
+        ${selector}[data-star-retry] > .s-button-text { display: inline !important; visibility: visible !important; opacity: 1 !important; }
+    `;
+    document.head.appendChild(style);
 
+    let active, timer, recovery;
+    const guest = () => window.salla?.config?.isGuest?.() === true;
+    const clear = () => {
+        clearTimeout(timer);
+        recovery?.remove();
+        recovery = null;
+        active = null;
+    };
+    const restore = () => {
+        const button = active;
+        clear();
+        if (button?.isConnected && !button.disabled && guest()) {
+            button.setAttribute('data-star-retry', '');
+        }
+    };
+
+    document.addEventListener('click', (e) => {
+        const button = e.target.closest?.(selector);
+        if (!button || button.disabled) return;
+        button.removeAttribute('data-star-retry');
+        clear();
+        if (!guest()) return;
+        active = button;
+        // No login event: the SDK may have failed or still be awaiting a response.
+        timer = setTimeout(() => {
+            restore();
+            if (!button.hasAttribute('data-star-retry') || !button.querySelector('.s-button-loader')) return;
+            // If React is still waiting, offer a user-initiated reset, never an automatic retry.
+            recovery = document.createElement('button');
+            recovery.type = 'button';
+            recovery.textContent = document.documentElement.lang.startsWith('ar')
+                ? 'تعذّر المتابعة؟ حدّث السلة' : 'Having trouble? Refresh cart';
+            recovery.style.cssText = 'display:block;margin:8px auto;text-decoration:underline;color:inherit';
+            recovery.onclick = () => window.location.reload();
+            button.after(recovery);
+        }, 10000);
+    }, true);
+
+    const init = () => {
+        const event = window.salla?.event;
+        if (!event?.on) return setTimeout(init, 500);
         event.on('login::open', (options) => {
-            pending = options?.source === 'cart-submit' && options.pendingCartSubmit
-                ? document.querySelector(selector) : null;
+            if (active && options?.source === 'cart-submit') restore();
         });
-        event.on('auth::logged.in', () => { pending = null; });
-        event.on('salla-login::dismissed', () => {
-            const button = pending;
-            pending = null;
-            if (button?.isConnected && config.isGuest() && !button.disabled) {
-                button.setAttribute('data-star-retry', '');
-            }
+        event.on('salla-login::dismissed', () => { if (active) restore(); });
+        event.on('auth::logged.in', () => {
+            clear();
+            document.querySelector(selector)?.removeAttribute('data-star-retry');
         });
-        document.addEventListener('click', (e) => {
-            e.target.closest?.(selector)?.removeAttribute('data-star-retry');
-        }, true);
     };
-    const ready = () => {
-        if (typeof window.salla?.onReady === 'function') window.salla.onReady(init);
-        else setTimeout(ready, 250);
-    };
-    ready();
+    init();
 })();
