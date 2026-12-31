@@ -13,6 +13,11 @@
   }
 }
 
+/* Safari stops painting product details while the merged header keeps #app positioned. */
+body.product-single > #app.app-inner.header-merged {
+  position: static;
+}
+
 /* Keep the open account menu above the mobile cart and bottom navigation. */
 @media (max-width: 1023px) {
   #app.cart .s-user-menu-relative-dropdown:has(.s-user-menu-toggler.opened .s-user-menu-dropdown),
