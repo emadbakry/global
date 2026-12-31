@@ -133,3 +133,72 @@ console.log("star react backup");
     else if (window.salla?.onReady) window.salla.onReady(init);
     else document.addEventListener('salla::ready', init, { once: true });
 })();
+
+// Star React pilot: warm only the verified product module, never product data.
+(() => {
+    const install = () => {
+        if (String(window.salla?.config?.get?.('store.id')) !== '1368204236') return;
+        const assets = 'https://cdn.themes.salla.network/859932398/e56684ed9705d7155cf322b643f89951e21aa802/assets/';
+        const moduleUrl = assets + '_slug.p_id-B_Y9XGZ8.js';
+        const mouse = window.matchMedia?.('(hover: hover) and (pointer: fine)');
+        const hint = document.createElement('link');
+        if (!mouse?.matches || !hint.relList.supports?.('prefetch')) return;
+        if (!document.querySelector('script[type="module"][src="' + assets + 'index-DgtE1oOc.js"]')) return;
+        if (window.__starProductIntent1368204236) return;
+        window.__starProductIntent1368204236 = true;
+
+        let target, timer, idle;
+        const eligible = () => document.readyState === 'complete' && !document.hidden &&
+            mouse.matches && navigator.onLine !== false && !navigator.connection?.saveData &&
+            !['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType);
+        const cancel = () => {
+            clearTimeout(timer);
+            if (idle != null) window.cancelIdleCallback?.(idle);
+            idle = target = null;
+        };
+        const listeners = new AbortController();
+        function warm() {
+            idle = null;
+            if (!eligible() || !target?.isConnected || !target.matches(':hover')) return cancel();
+            listeners.abort();
+            cancel();
+            if (performance.getEntriesByName(moduleUrl).length ||
+                document.querySelector('link[href="' + moduleUrl + '"]')) return;
+            hint.rel = 'prefetch';
+            hint.as = 'script';
+            hint.crossOrigin = 'anonymous';
+            hint.fetchPriority = 'low';
+            hint.href = moduleUrl;
+            hint.onload = hint.onerror = () => hint.remove();
+            document.head.append(hint);
+        }
+        const opts = { capture: true, passive: true, signal: listeners.signal };
+        document.addEventListener('pointerover', e => {
+            if (e.pointerType !== 'mouse' || e.buttons || !(e.target instanceof Element)) return;
+            if (e.target.closest('button, [role="button"], input, textarea, select, salla-button, salla-add-product-button')) {
+                return cancel();
+            }
+            const card = e.target.closest('.s-product-card-entry, salla-product-card, [data-product-id]');
+            const link = e.target.closest('a[href]') || card?.querySelector('a[href*="/p"]');
+            if (!(link instanceof HTMLAnchorElement) || link.origin !== location.origin ||
+                !/\/p\d+\/?$/.test(link.pathname) || link.hasAttribute('download')) return cancel();
+            if (target === (card || link)) return;
+            cancel();
+            if (!eligible()) return;
+            target = card || link;
+            timer = setTimeout(() => {
+                if (window.requestIdleCallback) idle = window.requestIdleCallback(warm);
+                else warm();
+            }, 120);
+        }, opts);
+        document.addEventListener('pointerout', e => {
+            if (target && (!(e.relatedTarget instanceof Node) || !target.contains(e.relatedTarget))) cancel();
+        }, opts);
+        for (const type of ['pointerdown', 'visibilitychange', 'pagehide', 'offline', 'blur']) {
+            window.addEventListener(type, cancel, opts);
+        }
+    };
+    if (window.salla?.onReady) window.salla.onReady(install);
+    else if (window.salla?.config?.get?.('store.id')) install();
+    else document.addEventListener('salla::ready', install, { once: true });
+})();
