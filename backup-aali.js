@@ -364,6 +364,17 @@ footer.store-footer .footer-bottom > salla-trust-badges.s-trust-badges-wrapper {
     color: inherit !important;
 }
 
+/* Dark quick order form (name, phone and email) on the product page */
+.dark #app .s-quick-order .s-quick-order-expandable input:is(.s-form-control, .s-tel-input-control) {
+    background-color: var(--dm-bg-main, #111) !important;
+    border-color: #ffffff30 !important;
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app .s-quick-order .s-quick-order-expandable input:is(.s-form-control, .s-tel-input-control)::placeholder {
+    color: var(--dm-text-sec, #ededed) !important;
+    opacity: .7;
+}
+
 /* Dark order details: print and reorder */
 .dark #app .single-order-header-item button.s-button-primary-outline,
 .dark #app main:has(.single-order-header-item) .center-between button.s-button-primary-link {
