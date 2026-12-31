@@ -442,6 +442,41 @@ footer.store-footer .footer-bottom > salla-trust-badges.s-trust-badges-wrapper {
     color: var(--dm-bg-main, #111) !important;
 }
 
+/* Dark cart: related products card. Salla's <salla-basket-gap> ships its own white
+   background (.s-basket-gap-entry) and the theme has no dark rule for it. */
+.dark #app.cart .s-basket-gap-entry {
+    background-color: var(--dm-bg-sec, #222) !important;
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app.cart .s-basket-gap-entry :is(.s-basket-gap-title, .s-basket-gap-card-name, .s-basket-gap-card-name a) {
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app.cart .s-basket-gap-entry :is(.s-basket-gap-card-price, .s-basket-gap-card-price i, .s-basket-gap-card-weight, .s-basket-gap-card-sale-price del) {
+    color: var(--dm-text-sec, #ededed) !important;
+}
+.dark #app.cart .s-basket-gap-entry :is(.s-basket-gap-card, .s-basket-gap-card-image) {
+    border-color: color-mix(in srgb, var(--dm-text-main, #fff) 22%, transparent) !important;
+}
+.dark #app.cart .s-basket-gap-entry .s-basket-gap-card-offer {
+    background-color: #103b2b !important;
+}
+.dark #app.cart .s-basket-gap-entry .s-basket-gap-card-offer,
+.dark #app.cart .s-basket-gap-entry .s-basket-gap-card-offer :is(span, i) {
+    color: #a7f3d0 !important;
+}
+.dark #app.cart .s-basket-gap-entry .s-basket-gap-card-btn salla-button .s-button-btn {
+    background-color: transparent !important;
+    border-color: currentColor !important;
+    color: var(--dm-text-main, #fff) !important;
+}
+.dark #app.cart .s-basket-gap-entry .s-basket-gap-card-btn salla-button .s-button-btn:hover {
+    background-color: var(--dm-text-main, #fff) !important;
+    color: var(--dm-bg-main, #111) !important;
+}
+.dark #app.cart .s-basket-gap-entry .s-basket-gap-card-btn .s-button-text {
+    color: inherit !important;
+}
+
 /* Empty cart in dark mode */
 .dark body.cart .no-content-placeholder > .icon,
 .dark body.cart .no-content-placeholder > .icon::before {
