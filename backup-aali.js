@@ -281,10 +281,10 @@ footer.store-footer .footer-bottom > salla-trust-badges.s-trust-badges-wrapper {
     }
 }
 
-/* Dark footer: color the whole footer like the header, not only its inner part */
-.dark #app .store-footer {
-    background-color: var(--dm-menus-bg);
-    color: var(--dm-menus-text);
+/* One footer color in light and dark: the theme maps these to the menus color in dark */
+#app .store-footer {
+    background-color: var(--footer-bg-color);
+    color: var(--footer-text-color);
 }
 
 /* Savings badge, including the currency icon */
