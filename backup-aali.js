@@ -13,6 +13,33 @@
   }
 }
 
+/* Salla now places its SBC seal in the page after the footer, right under Aali's fixed
+   mobile navigation. Give it a row of its own inside the footer, above the navigation.
+   --sbc-seal-clear repeats the space the theme's footer already keeps for its fixed bars. */
+@media (max-width: 767px) {
+  body.show-mobile-nav:has(> .sbc-seal-slot) {
+    --sbc-seal-clear: calc(var(--mobile-nav-height, 0px) + 0.5rem);
+  }
+
+  body.show-mobile-nav.aali-purchase-floating:has(> .sbc-seal-slot) {
+    --sbc-seal-clear: calc(var(--mobile-nav-visible-height, 61px) + var(--aali-purchase-height, 0px) + 0.5rem);
+  }
+
+  body.show-mobile-nav.cart:has(> .sbc-seal-slot) {
+    --sbc-seal-clear: calc(var(--cart-summary-height, 9rem) + var(--mobile-nav-height, 0px) + 0.5rem);
+  }
+
+  body.show-mobile-nav:has(> .sbc-seal-slot) #app .store-footer {
+    padding-bottom: calc(var(--sbc-seal-clear) + 44px + 0.5rem) !important;
+  }
+
+  body.show-mobile-nav > .sbc-seal-slot {
+    position: relative;
+    z-index: 27;
+    margin: calc(-44px - var(--sbc-seal-clear)) 0 var(--sbc-seal-clear) !important;
+  }
+}
+
 /* Safari stops painting product details while the merged header keeps #app positioned. */
 body.product-single > #app.app-inner.header-merged {
   position: static;
