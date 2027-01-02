@@ -133,3 +133,25 @@ console.log("star react backup");
     else if (window.salla?.onReady) window.salla.onReady(init);
     else document.addEventListener('salla::ready', init, { once: true });
 })();
+
+/* Product page: on phones the name shows only in the alt header, so show the page title when that header is off. */
+(() => {
+    const style = document.createElement('style');
+    style.id = 'star-mobile-product-title';
+    // .sr-only is part of the selector: once the theme stops hiding the title, this rule no longer matches.
+    style.textContent = `
+        @media (max-width: 1023.98px) {
+            :root:not(:has(.alt-header__title > h1)) .product-main-content > h2.sr-only {
+                position: static;
+                width: auto;
+                height: auto;
+                margin: 0 0 0.75rem;
+                overflow: visible;
+                clip: auto;
+                white-space: normal;
+                line-height: 1.6;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+})();
